@@ -1,0 +1,20 @@
+#ifndef CPU_FEATURES_H
+#define CPU_FEATURES_H
+
+
+#define FOR_CPU_FEATURES_LIST(DO) \
+	DO(_3DNow) \
+	DO(_3DNowExt) \
+	DO(ABM) \
+	DO(ADX) \
+	DO(AES) \
+	DO(AVX) \
+	DO(AVX2) \
+	DO(AVX512BW) \
+	DO(AVX512CD) \
+	DO(AVX512DQ) \
+	DO(AVX512F) \
+	DO(AVX512VL)
+
+
+#endif  // CPU_FEATURES_H
