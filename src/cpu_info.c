@@ -24,6 +24,7 @@ void cpu_info_init(CpuInfo* cpu_info)
 	
 	cpu_info->has_hyperthreading = false;
 	cpu_info->logical_processors = 0;
+	cpu_info->cores = 0;
 
 	cpu_info->f_1_ecx = 0;
 	cpu_info->f_1_edx = 0;
@@ -149,12 +150,23 @@ void cpu_info_get_features(CpuInfo* cpu_info)
 void cpu_info_get_logical_processors(CpuInfo* cpu_info)
 {
 	uint32_t eax, ebx, ecx, edx;
-	uint32_t function = 0x80000008;
 
-	if (cpu_info->highest_ex_function_id >= function) {
-		get_cpuid(function, &eax, &ebx, &ecx, &edx);
-		uint8_t nc = ecx & 0xFF;
-		cpu_info->logical_processors = nc + 1;
+	if (cpu_info->vendor == amd) {
+		if (cpu_info->highest_ex_function_id >= 0x80000008) {
+			get_cpuid(0x80000008, &eax, &ebx, &ecx, &edx);
+			uint8_t nc = ecx & 0xFF;
+			cpu_info->logical_processors = nc + 1;
+		}
+	}
+	else if (cpu_info->vendor == intel) {
+		if (cpu_info->highest_ex_function_id >= 0x0000001F) {
+			get_cpuidex(0x0B, 1, &eax, &ebx, &ecx, &edx);
+			cpu_info->logical_processors = ebx & 0x0000FFFF;
+		}
+	}
+	else {
+		// unknown vendor, set to zero
+		cpu_info->logical_processors = 0;
 	}
 
 	cpu_info->has_hyperthreading = cpu_info->f_1_edx & 1 << 28;
