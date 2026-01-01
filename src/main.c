@@ -26,6 +26,8 @@ int main(int argc, char* argv[])
 
 	printf("CPU vendor: %s\n", cpu_info.vendor_string);
 	printf("CPU processor: %s\n", cpu_info.processor_string);
+	printf("Logical processors: %i\n", cpu_info.logical_processors);
+	printf("Cores: %i\n", cpu_info.cores);
 	print_feature_info(&cpu_info);
 
 	return 0;

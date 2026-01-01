@@ -1,5 +1,6 @@
 #include "cpu_info.h"
 
+#include <stdbool.h>
 #include <stddef.h>
 #include <string.h>
 
@@ -21,6 +22,9 @@ void cpu_info_init(CpuInfo* cpu_info)
 	cpu_info->highest_function_id = 0;
 	cpu_info->highest_ex_function_id = 0;
 	
+	cpu_info->has_hyperthreading = false;
+	cpu_info->logical_processors = 0;
+
 	cpu_info->f_1_ecx = 0;
 	cpu_info->f_1_edx = 0;
 	cpu_info->f_7_ebx = 0;
@@ -37,6 +41,7 @@ void cpu_info_get_all(CpuInfo* cpu_info)
 	cpu_info_get_vendor(cpu_info);
 	cpu_info_get_processor(cpu_info);
 	cpu_info_get_features(cpu_info);
+	cpu_info_get_logical_processors(cpu_info);
 }
 
 
@@ -139,4 +144,24 @@ void cpu_info_get_features(CpuInfo* cpu_info)
 	cpu_info->features.has_AVX512DQ = cpu_info->f_7_ebx & 1 << 17;
 	cpu_info->features.has_AVX512F  = cpu_info->f_7_ebx & 1 << 16;
 	cpu_info->features.has_AVX512VL = cpu_info->f_7_ebx & 1 << 31;
+}
+
+void cpu_info_get_logical_processors(CpuInfo* cpu_info)
+{
+	uint32_t eax, ebx, ecx, edx;
+	uint32_t function = 0x80000008;
+
+	if (cpu_info->highest_ex_function_id >= function) {
+		get_cpuid(function, &eax, &ebx, &ecx, &edx);
+		uint8_t nc = ecx & 0xFF;
+		cpu_info->logical_processors = nc + 1;
+	}
+
+	cpu_info->has_hyperthreading = cpu_info->f_1_edx & 1 << 28;
+	if (cpu_info->has_hyperthreading) {
+		cpu_info->cores = cpu_info->logical_processors / 2;
+	}
+	else {
+		cpu_info->cores = cpu_info->logical_processors;
+	}
 }
