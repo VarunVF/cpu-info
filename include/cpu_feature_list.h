@@ -14,7 +14,25 @@
 	DO(AVX512CD) \
 	DO(AVX512DQ) \
 	DO(AVX512F) \
-	DO(AVX512VL)
+	DO(AVX512VL) \
+	\
+	DO(BMI1) \
+	DO(BMI2) \
+	DO(F16C) \
+	DO(FMA) \
+	DO(FMA4) \
+	\
+	DO(RDRAND) \
+	DO(RDSEED) \
+	DO(SHA) \
+	\
+	DO(SSE) \
+	DO(SSE2) \
+	DO(SSE3) \
+	DO(SSSE3) \
+	DO(SSE4A) \
+	DO(SSE41) \
+	DO(SSE42)
 
 
 #endif  // CPU_FEATURES_H

@@ -131,8 +131,8 @@ void cpu_info_get_features(CpuInfo* cpu_info)
 	}
 
 
-	cpu_info->features.has__3DNow         = cpu_info->f_81_ecx & 1 << 31;
-	cpu_info->features.has__3DNowExt      = cpu_info->f_81_edx & 1 << 30;
+	cpu_info->features.has__3DNow    = cpu_info->f_81_ecx & 1 << 31;
+	cpu_info->features.has__3DNowExt = cpu_info->f_81_edx & 1 << 30;
 
 	cpu_info->features.has_ABM  = cpu_info->f_81_ecx & 1 << 5;
 	cpu_info->features.has_ADX  = cpu_info->f_7_ebx  & 1 << 19;
@@ -145,6 +145,26 @@ void cpu_info_get_features(CpuInfo* cpu_info)
 	cpu_info->features.has_AVX512DQ = cpu_info->f_7_ebx & 1 << 17;
 	cpu_info->features.has_AVX512F  = cpu_info->f_7_ebx & 1 << 16;
 	cpu_info->features.has_AVX512VL = cpu_info->f_7_ebx & 1 << 31;
+
+	cpu_info->features.has_BMI1 = cpu_info->f_7_ebx & 1 << 3;
+	cpu_info->features.has_BMI2 = cpu_info->f_7_ebx & 1 << 8;
+	cpu_info->features.has_F16C = cpu_info->f_1_ecx & 1 << 29;
+	cpu_info->features.has_FMA  = cpu_info->f_1_ecx & 1 << 12;
+	cpu_info->features.has_FMA4 = cpu_info->f_81_ecx & 1 << 16;
+
+	// Random / cyptographic
+	cpu_info->features.has_RDRAND = cpu_info->f_1_ecx & 1 << 30;
+	cpu_info->features.has_RDSEED = cpu_info->f_7_ebx & 1 << 18;
+	cpu_info->features.has_SHA    = cpu_info->f_7_ebx & 1 << 29;
+
+	// SSE
+	cpu_info->features.has_SSE   = cpu_info->f_1_edx & 1 << 25;
+	cpu_info->features.has_SSE2  = cpu_info->f_1_edx & 1 << 26;
+	cpu_info->features.has_SSE3  = cpu_info->f_1_ecx & 1 << 0;
+	cpu_info->features.has_SSSE3 = cpu_info->f_1_ecx & 1 << 9;
+	cpu_info->features.has_SSE4A = cpu_info->f_81_ecx & 1 << 6;
+	cpu_info->features.has_SSE41 = cpu_info->f_1_ecx & 1 << 19;
+	cpu_info->features.has_SSE42 = cpu_info->f_1_ecx & 1 << 20;
 }
 
 void cpu_info_get_logical_processors(CpuInfo* cpu_info)
